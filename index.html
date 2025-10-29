@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rent Receipt (replica)</title>
+  <style>
+    :root{--blue:#0b66b3;--paper:#fffefc;--ink:#123;}
+    html,body{height:100%;margin:0;background:#f0f2f4;font-family: "Georgia", "Times New Roman", serif;color:var(--ink)}
+    .wrap{max-width:720px;margin:28px auto;padding:24px;background:linear-gradient(#fff,#fffefc);box-shadow:0 6px 18px rgba(20,30,50,0.12);border-radius:8px;border:1px solid #e6e9ed;position:relative}
+
+    /* vertical badge on the right like the photo */
+    .badge{position:absolute;right:-36px;top:30px;background:var(--blue);color:#fff;padding:10px 6px;border-radius:6px;writing-mode:vertical-rl;text-orientation:mixed;font-weight:700;letter-spacing:1px}
+
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:78px;height:78px;border-radius:6px;background:linear-gradient(180deg,#fff,#fafafa);display:flex;align-items:center;justify-content:center;border:2px solid #e7eef9}
+    .logo h1{font-size:18px;margin:0;color:var(--blue)}
+    .title{flex:1}
+    .title h2{margin:0;font-size:22px;color:var(--blue);letter-spacing:1px}
+    .title p{margin:4px 0 0;font-size:12px;color:#3b4a66}
+
+    .receipt-grid{display:grid;grid-template-columns:1fr 220px;gap:18px;margin-top:18px}
+
+    /* left form look */
+    .fields{padding:6px 12px;border:1px dashed #d6dee8;border-radius:6px;background:#fff}
+    .row{display:flex;align-items:center;margin:8px 0}
+    .label{width:150px;font-weight:600}
+    .input{flex:1;border-bottom:2px dashed #cfddea;padding:6px 8px;font-style:italic}
+
+    .amount-box{border:2px solid #cfe3f7;background:#f7fbff;padding:12px;border-radius:6px}
+    .amount-box .label{font-weight:700}
+    .amount-val{font-size:20px;font-weight:800;margin-top:6px}
+
+    .small-boxes{display:flex;flex-direction:column;gap:8px}
+    .small-box{display:flex;align-items:center;gap:8px;border:1px solid #e6eef8;padding:8px;border-radius:6px;background:#fbfeff}
+    .small-box .title{font-size:12px;color:#476a94;font-weight:700}
+    .small-box .value{margin-left:auto;font-weight:700}
+
+    .signature{margin-top:22px;display:flex;justify-content:space-between;align-items:center}
+    .sig-line{border-top:2px dotted #c7d6e6;padding-top:10px;width:55%;font-style:italic}
+    .stamp{font-size:12px;color:#556}
+
+    footer{margin-top:18px;font-size:12px;color:#344a6c}
+
+    /* responsive */
+    @media (max-width:640px){.receipt-grid{grid-template-columns:1fr} .badge{right:12px;writing-mode:horizontal-tb;transform:translateY(-50%);top:0;border-radius:4px;padding:6px 10px}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">RENT RECEIPT</div>
+
+    <header>
+      <div class="logo"> <img src="" alt=""></div>
+      <div class="title">
+        <h2>RENT RECEIPT</h2>
+        <p>Remember not to sublet or transfer your room/shop or any portion of the premises without consent of the Landlord/Collector.</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;color:#234f7a;font-weight:700">No.</div>
+        <div style="margin-top:6px;font-size:13px;color:#234f7a">Date: __________</div>
+      </div>
+    </header>
+
+    <div class="receipt-grid">
+      <!-- LEFT: main fields -->
+      <div class="fields">
+        <div class="row">
+          <div class="label">Received from</div>
+          <div class="input">Oladiran Esther Ayomide</div>
+        </div>
+
+        <div class="row">
+          <div class="label">The sum of</div>
+          <div class="input">One hundred and fifty thousand Naira</div>
+        </div>
+
+        <div class="row">
+          <div class="label">Being rent due for</div>
+          <div class="input">January 1st 2025 to December30st 2026</div>
+        </div>
+
+        <div class="row">
+          <div class="label">At / Month of</div>
+          <div class="input">October </div>
+        </div>
+
+        <div class="row" style="margin-top:14px">
+          <div class="label">Signature</div>
+          <div class="input">&nbsp;</div>
+        </div>
+
+        <div class="signature">
+          <div class="sig-line">Landlord / Collector Signature</div>
+          <div class="stamp">[Stamp or sign here]</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: amount + small boxes -->
+      <div>
+        <div class="amount-box">
+          <div class="label">WITH THANKS</div>
+          <div class="amount-val">N 150,000.00</div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="small-boxes">
+          <div class="small-box"><div class="title">Arrears N</div><div class="value">150,000.00</div></div>
+          <div class="small-box"><div class="title">Advance N</div><div class="value">0.00</div></div>
+          <div class="small-box"><div class="title">Receipt No.</div><div class="value"></div></div>
+        </div>
+
+        <div style="margin-top:18px;padding:12px;border:1px dashed #e3eefb;border-radius:6px;background:#fbfeff">
+          <strong>NOTE:</strong>
+          <div style="font-size:12px;color:#3b4a66;margin-top:6px">Landlord or collector in charge must ensure keys are submitted on leaving the key must be submitted.</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <footer>
+      <strong>Collector:</strong> ____________________ &nbsp; &nbsp; <strong>Date:</strong> __________
+    </footer>
+
+  </div>
+</body>
+</html>
